@@ -31,3 +31,7 @@ jobs:
 
       - name: List S3 buckets
         run: aws s3 ls
+
+      - name: List S3 files
+        run: |
+          aws s3 ls s3://todo-app-attachments-777896134871/ --recursive
