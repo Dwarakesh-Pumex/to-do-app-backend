@@ -1,0 +1,33 @@
+name: AWS OIDC Authentication
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  aws-oidc-test:
+    name: Connect to AWS using OIDC
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::777896134871:role/OIDC-Learning
+          aws-region: ap-southeast-2
+          role-session-name: GitHubActionsOIDCTest
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: List S3 buckets
+        run: aws s3 ls
