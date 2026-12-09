@@ -178,11 +178,7 @@ app.use((err, req, res, next) => {
 });
 
 async function start() {
-  console.log("Secrets Manager verification:", {
-    apiKeyLoaded: Boolean(process.env.API_KEY),
-    environment: process.env.ENVIRONMENT,
-  });
-
+  
   // create the table on first run
   await pool.query(`
     CREATE TABLE IF NOT EXISTS todos (
