@@ -119,7 +119,7 @@ function createTaskRouter({ prisma, storage }) {
     const task = await prisma.task.findFirst({ where: { id, workspaceId: { in: workspaceIds } }, select: { id: true } });
     if (!task) throw notFound("Task");
     if (!storage.enabled) throw new ApiError(503, "storage_unavailable", "Image storage is not configured");
-    const s3Key = `users/${req.user.id}/tasks/${task.id}/${randomUUID()}`;
+    const s3Key = `taskflow-ha/users/${req.user.id}/tasks/${task.id}/${randomUUID()}`;
     const uploadUrl = await storage.createUploadUrl({ key: s3Key, mimeType: input.mimeType, fileSize: input.fileSize });
     const attachment = await prisma.taskAttachment.create({ data: {
       taskId: task.id,
