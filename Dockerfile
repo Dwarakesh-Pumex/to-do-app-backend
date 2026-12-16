@@ -1,15 +1,27 @@
 FROM node:20-alpine AS deps
+
 WORKDIR /app
+
 COPY package*.json ./
-RUN npm install --omit=dev
+COPY prisma ./prisma
+
+RUN npm ci
+RUN npx prisma generate
 
 FROM node:20-alpine
+
 WORKDIR /app
+
 ENV NODE_ENV=production
+ENV PORT=5000
+
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
-COPY --chown=node:node package.json server.js ./
+COPY --chown=node:node package.json ./
+COPY --chown=node:node prisma ./prisma
+COPY --chown=node:node src ./src
+
 USER node
-EXPOSE 3000
-HEALTHCHECK --interval=10s --timeout=3s --retries=3 \
-  CMD wget -qO- http://localhost:3000/api/health || exit 1
-CMD ["node", "server.js"]
+
+EXPOSE 5000
+
+CMD ["node", "src/server.js"]
