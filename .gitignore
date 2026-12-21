@@ -1,0 +1,13 @@
+﻿node_modules/
+.env
+.env.*
+!.env.example
+
+*.log
+coverage/
+
+github-oidc-trust.json
+migration-overrides.json
+task-definition.json
+
+.DS_Store
