@@ -1,4 +1,4 @@
-FROM node:20-alpine AS deps
+FROM node:22-alpine AS deps
 
 WORKDIR /app
 
@@ -8,7 +8,7 @@ COPY prisma ./prisma
 RUN npm ci
 RUN npx prisma generate
 
-FROM node:20-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
